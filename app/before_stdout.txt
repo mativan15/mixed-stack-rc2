@@ -1,0 +1,216 @@
+Running all tests...
+Using DATABASE_URL from environment or .env
+Installing workspace dependencies at /app...
+Installing test runner dependencies at /eval_assets/tests...
+
+added 47 packages, and audited 48 packages in 2s
+
+12 packages are looking for funding
+  run `npm fund` for details
+
+5 moderate severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+Also saving full Vitest output to /eval_assets/vitest.stdout and /eval_assets/vitest.stderr
+
+ RUN  v2.1.9 /eval_assets/tests
+
+ ❯ 04-api.enrollments.test.ts (9 tests | 9 failed) 7ms
+   × 04-api: enrollments (Req 30–42) > Req 30 — POST /api/enrollments 201 with status enrolled or waitlisted 4ms
+     → API_BASE_URL is not set
+   × 04-api: enrollments (Req 30–42) > Req 31–32 — ENROLLED in overlapping other class → 409 enrolling second 0ms
+     → API_BASE_URL is not set
+   × 04-api: enrollments (Req 30–42) > Req 33 — WAITLISTED on full class A does not block enroll on overlapping B 0ms
+     → API_BASE_URL is not set
+   × 04-api: enrollments (Req 30–42) > Req 35 — duplicate ENROLLED same class → 409 0ms
+     → API_BASE_URL is not set
+   × 04-api: enrollments (Req 30–42) > Req 38–40 — full class: Nth student waitlisted; enrolled stays N 0ms
+     → API_BASE_URL is not set
+   × 04-api: enrollments (Req 30–42) > Req 41 — cross-class ENROLLED conflict: full target class still 409 (not waitlist) 0ms
+     → API_BASE_URL is not set
+   × 04-api: enrollments DB checks (Req 34, 36–37, 42) > Req 34 — after CANCELED on A, enroll overlapping B → 201 0ms
+     → API_BASE_URL is not set
+   × 04-api: enrollments DB checks (Req 34, 36–37, 42) > Req 36–37 — re-enroll same class: single ClassEnrollment row; enrolledAt set 0ms
+     → API_BASE_URL is not set
+   × 04-api: enrollments DB checks (Req 34, 36–37, 42) > Req 42 — after ENROLLED enroll: enrolledAt and createdAt present 0ms
+     → API_BASE_URL is not set
+ ❯ 10-api.dashboard.test.ts (8 tests | 8 failed) 5ms
+   × 10-api: dashboard (Req 75, 81–84) > Req 75 — response has all required keys 1ms
+     → API_BASE_URL is not set
+   × 10-api: dashboard (Req 75, 81–84) > Req 81 — fill_rates has one entry per existing class 2ms
+     → expected false to be true // Object.is equality
+   × 10-api: dashboard (Req 75, 81–84) > Req 82 — fill_rate matches ENROLLED/max * 100 half-up 1dp 1ms
+     → expected false to be true // Object.is equality
+   × 10-api: dashboard (Req 75, 81–84) > Req 83 — most_popular_class tie-break lexicographically smallest class_id 0ms
+     → expected false to be true // Object.is equality
+   × 10-api: dashboard (Req 75, 81–84) > Req 84 — top_student tie-break lexicographically smaller email 0ms
+     → API_BASE_URL is not set
+   × 10-api: dashboard revenue (Req 76–79) > Req 76–77 — class_revenue sums enrolledAt rows; waitlist-only excluded 0ms
+     → API_BASE_URL is not set
+   × 10-api: dashboard revenue (Req 76–79) > Req 78–79 — retail_revenue and total_revenue rounding chain 0ms
+     → API_BASE_URL is not set
+   × 10-api: dashboard empty (Req 80) > Req 80 — no classes → empty dashboard shape 0ms
+     → API_BASE_URL is not set
+ ❯ 05-api.waitlist-promotion.test.ts (5 tests | 5 failed) 2ms
+   × 05-api: waitlist promotion (Req 56–59, 61) > Req 56–59 — cancel ENROLLED promotes front waitlist to ENROLLED; class full again 1ms
+     → API_BASE_URL is not set
+   × 05-api: waitlist promotion (Req 56–59, 61) > Req 58 — waitlist head blocked by ENROLLED on overlapping class; next waitlisted may promote 0ms
+     → API_BASE_URL is not set
+   × 05-api: waitlist promotion (Req 56–59, 61) > Req 61 — all waitlisted heads conflict: cancel leaves vacant seat 0ms
+     → API_BASE_URL is not set
+   × 05-api: waitlist positions (Req 43, 60) > Req 43 — three waitlisted: positions 1..3 unique 0ms
+     → API_BASE_URL is not set
+   × 05-api: waitlist positions (Req 43, 60) > Req 60 — after skip-to-tail, positions contiguous 1..n 0ms
+     → API_BASE_URL is not set
+ ❯ 02-schema.prisma.test.ts (15 tests | 15 failed) 6ms
+   × 02-schema: prisma/schema.prisma (Req 4–19) > Req 4 — datasource postgresql and generator prisma-client-js 2ms
+     → expected false to be true // Object.is equality
+   × 02-schema: prisma/schema.prisma (Req 4–19) > Req 5 — enum SkillLevel members 1ms
+     → expected false to be true // Object.is equality
+   × 02-schema: prisma/schema.prisma (Req 4–19) > Req 6 — enum EnrollmentStatus members 0ms
+     → expected false to be true // Object.is equality
+   × 02-schema: prisma/schema.prisma (Req 4–19) > Req 7 — enum KilnTemperature members 0ms
+     → expected false to be true // Object.is equality
+   × 02-schema: prisma/schema.prisma (Req 4–19) > Req 8 — enum RetailCategory members 0ms
+     → expected false to be true // Object.is equality
+   × 02-schema: prisma/schema.prisma (Req 4–19) > Req 9 — model Class id uuid() and core fields 0ms
+     → expected false to be true // Object.is equality
+   × 02-schema: prisma/schema.prisma (Req 4–19) > Req 10 — model Student id uuid() email name 0ms
+     → expected false to be true // Object.is equality
+   × 02-schema: prisma/schema.prisma (Req 4–19) > Req 11–12 — model ClassEnrollment FKs, @@unique, nullability 0ms
+     → expected false to be true // Object.is equality
+   × 02-schema: prisma/schema.prisma (Req 4–19) > Req 13 — model KilnBooking 0ms
+     → expected false to be true // Object.is equality
+   × 02-schema: prisma/schema.prisma (Req 4–19) > Req 14 — model RetailItem 0ms
+     → expected false to be true // Object.is equality
+   × 02-schema: prisma/schema.prisma (Req 4–19) > Req 15 — model RetailSale + @@index(createdAt) 0ms
+     → expected false to be true // Object.is equality
+   × 02-schema: prisma/schema.prisma (Req 4–19) > Req 16 — model CancellationRecord + @@index(cancelTime) 0ms
+     → expected false to be true // Object.is equality
+   × 02-schema: prisma/schema.prisma (Req 4–19) > Req 17 — ClassEnrollment onDelete Cascade on student and class 0ms
+     → expected false to be true // Object.is equality
+   × 02-schema: prisma/schema.prisma (Req 4–19) > Req 18 — KilnBooking student relation onDelete Cascade 0ms
+     → expected false to be true // Object.is equality
+   × 02-schema: prisma/schema.prisma (Req 4–19) > Req 19 — CancellationRecord student onDelete SetNull 0ms
+     → expected false to be true // Object.is equality
+ ❯ 06-api.cancellation.test.ts (5 tests | 5 failed) 3ms
+   × 06-api: cancellation HTTP (Req 44–48, 100) > Req 44 — cancel with no enrollment → 404 1ms
+     → API_BASE_URL is not set
+   × 06-api: cancellation HTTP (Req 44–48, 100) > Req 45–46, 100 — waitlist-only cancel → 200 refund 0 0ms
+     → API_BASE_URL is not set
+   × 06-api: cancellation HTTP (Req 44–48, 100) > Req 47 — ENROLLED cancel with cancel_time ≥ class_start → 400 1ms
+     → API_BASE_URL is not set
+   × 06-api: cancellation HTTP (Req 44–48, 100) > Req 48 — successful ENROLLED cancel keeps row as CANCELED (DB) 0ms
+     → expected false to be true // Object.is equality
+   × 06-api: CancellationRecord (Req 55) > Req 55 — successful ENROLLED cancel creates CancellationRecord 0ms
+     → Cannot read properties of null (reading 'cancellationRecord')
+ ❯ 08-api.kiln.test.ts (6 tests | 6 failed) 1ms
+   × 08-api: kiln (Req 62–67, 97–98) > Req 62–63, 97 — success 201 true; unknown email 400 false 0ms
+     → API_BASE_URL is not set
+   × 08-api: kiln (Req 62–67, 97–98) > Req 64 — trimmed date matches duplicate detection 0ms
+     → API_BASE_URL is not set
+   × 08-api: kiln (Req 62–67, 97–98) > Req 65 — malformed date → 400 0ms
+     → API_BASE_URL is not set
+   × 08-api: kiln (Req 62–67, 97–98) > Req 66, 98 — duplicate → 409 false 0ms
+     → API_BASE_URL is not set
+   × 08-api: kiln (Req 62–67, 97–98) > Req 67 — invalid temperature → 400 0ms
+     → API_BASE_URL is not set
+   × 08-api: kiln DB single row on duplicate > Req 66 — only one KilnBooking row for duplicate attempt 0ms
+     → API_BASE_URL is not set
+ ❯ 07-api.refunds.test.ts (6 tests | 6 failed) 2ms
+   × 07-api: refunds (Req 49–54) > Req 49 — Δ > 48h → 100% refund 0ms
+     → API_BASE_URL is not set
+   × 07-api: refunds (Req 49–54) > Req 50 — exactly 48h before → 50% (not 100%) 0ms
+     → API_BASE_URL is not set
+   × 07-api: refunds (Req 49–54) > Req 51 — 4h < Δ ≤ 48h → 50% 0ms
+     → API_BASE_URL is not set
+   × 07-api: refunds (Req 49–54) > Req 52 — exactly 4h before → 0% 0ms
+     → API_BASE_URL is not set
+   × 07-api: refunds (Req 49–54) > Req 53 — Δ ≤ 4h → 0% 0ms
+     → API_BASE_URL is not set
+   × 07-api: refunds (Req 49–54) > Req 54 — half-up 2dp on 10.03 at 50% → 5.02 0ms
+     → API_BASE_URL is not set
+ ❯ 14-api.utc.test.ts (3 tests | 3 failed) 1ms
+   × 14-api: UTC-normalized instants (Req 94) > Req 94 — enrollment conflict: same class start instants as `Z` vs `+00:00` both yield 409 on overlapping second enroll 1ms
+     → API_BASE_URL is not set
+   × 14-api: UTC-normalized instants (Req 94) > Req 94 — cancel tier: exactly 48h before start gives same refund with `Z` vs `+00:00` cancel_time 0ms
+     → API_BASE_URL is not set
+   × 14-api: UTC-normalized instants (Req 94) > Req 94 — student delete: same `current_time` as `Z` vs `+00:00` yields same deleted flag 0ms
+     → API_BASE_URL is not set
+ ❯ 16-prompt.prisma-layer.test.ts (1 test | 1 failed) 1ms
+   × 16-static: Prisma Nest layer (prompt §R) > §R — `AppModule` imports a module that provides `PrismaService` 1ms
+     → expected false to be true // Object.is equality
+ ❯ 12-api.students-delete.test.ts (4 tests | 4 failed) 1ms
+   × 12-api: student delete (Req 90–92) > Req 91 — unknown student → 404 0ms
+     → API_BASE_URL is not set
+   × 12-api: student delete (Req 90–92) > Req 90 — plus in email percent-encoded; delete succeeds when no upcoming enrollment 0ms
+     → API_BASE_URL is not set
+   × 12-api: student delete (Req 90–92) > Req 92 — upcoming ENROLLED blocks delete (deleted:false) 0ms
+     → API_BASE_URL is not set
+   × 12-api: student delete DB (Req 93) > Req 93 — allowed delete removes enrollments/kiln; preserves CancellationRecord email 0ms
+     → API_BASE_URL is not set
+ ❯ 03-api.classes.test.ts (8 tests | 8 failed) 2ms
+   × 03-api: classes (Req 20–29) > Req 20 — POST /api/classes returns 201 and class_id string 0ms
+     → API_BASE_URL is not set
+   × 03-api: classes (Req 20–29) > Req 22 — duration not in {90,120} → 400 0ms
+     → API_BASE_URL is not set
+   × 03-api: classes (Req 20–29) > Req 23 — max_students outside 4..12 → 400 0ms
+     → API_BASE_URL is not set
+   × 03-api: classes (Req 20–29) > Req 24 — invalid skill_level → 400 0ms
+     → API_BASE_URL is not set
+   × 03-api: classes (Req 20–29) > Req 21 — invalid payload (e.g. missing title) → 400 0ms
+     → API_BASE_URL is not set
+   × 03-api: classes (Req 20–29) > Req 25 — same instructor overlapping intervals → second POST 409 0ms
+     → API_BASE_URL is not set
+   × 03-api: classes (Req 20–29) > Req 26–29 — GET summary shape and counts match enrollments 0ms
+     → API_BASE_URL is not set
+   × 03-api: classes (Req 20–29) > Req 27 — GET unknown class_id → 404 0ms
+     → API_BASE_URL is not set
+ ❯ 11-api.monthly-revenue.test.ts (3 tests | 3 failed) 1ms
+   × 11-api: monthly revenue (Req 85–86) > Req 85 — valid year/month → 200 { revenue } 0ms
+     → API_BASE_URL is not set
+   × 11-api: monthly revenue (Req 85–86) > Req 86 — missing or bad params → 400 0ms
+     → API_BASE_URL is not set
+   × 11-api: monthly math (Req 87–89) > Req 87–89 — gross − refunds in UTC month, half-up 2dp 0ms
+     → API_BASE_URL is not set
+ ❯ 09-api.retail.test.ts (7 tests | 7 failed) 2ms
+   × 09-api: retail (Req 68–73) > Req 68 — POST /api/items 200 and upsert by name 0ms
+     → API_BASE_URL is not set
+   × 09-api: retail (Req 68–73) > Req 69 — invalid category → 400 0ms
+     → API_BASE_URL is not set
+   × 09-api: retail (Req 68–73) > Req 70, 74 — sale success total half-up 2dp 0ms
+     → API_BASE_URL is not set
+   × 09-api: retail (Req 68–73) > Req 71 — unknown item name → 400 0ms
+     → API_BASE_URL is not set
+   × 09-api: retail (Req 68–73) > Req 72 — non-positive quantity → 400 0ms
+     → API_BASE_URL is not set
+   × 09-api: retail (Req 68–73) > Req 73 — oversell or zero stock → 400 0ms
+     → API_BASE_URL is not set
+   × 09-api: retail DB (Req 74) > Req 74 — quantity decremented and RetailSale row inserted 0ms
+     → API_BASE_URL is not set
+ ❯ 13-api.http-conventions.test.ts (2 tests | 2 failed) 1ms
+   × 13-api: HTTP conventions (Req 95–96) > Req 95 — success statuses: 201 classes/enrollments/kiln; 200 cancel/items/sales/dashboard/monthly 0ms
+     → API_BASE_URL is not set
+   × 13-api: HTTP conventions (Req 95–96) > Req 96 — GET unknown class → 404 0ms
+     → API_BASE_URL is not set
+ ❯ 15-api.evaluation-order.test.ts (2 tests | 2 failed) 1ms
+   × 15-api: evaluation order (Req 99) > Req 99 — enrollment: cross-class ENROLLED overlap is evaluated before capacity; target has seats but still 409 (not 201) 0ms
+     → API_BASE_URL is not set
+   × 15-api: evaluation order (Req 99) > Req 99 — cancel: WAITLISTED-only with cancel_time after class_start → 200 refund 0 (not ENROLLED late-cancel 400) 0ms
+     → API_BASE_URL is not set
+ ❯ 01-layout.workspaces.test.ts (3 tests | 3 failed) 1ms
+   × 01-layout: monorepo workspace (Req 1–3) > Req 1 — root package.json declares workspaces with exactly apps/api and apps/web 0ms
+     → expected false to be true // Object.is equality
+   × 01-layout: monorepo workspace (Req 1–3) > Req 2 — backend package apps/api has prisma/schema.prisma, package.json, and src/ 0ms
+     → expected false to be true // Object.is equality
+   × 01-layout: monorepo workspace (Req 1–3) > Req 3 — frontend package apps/web has package.json, src/app, src/lib, src/types 0ms
+     → expected false to be true // Object.is equality
+
+ Test Files  16 failed (16)
+      Tests  87 failed (87)
+   Start at  19:04:52
+   Duration  331ms (transform 117ms, setup 38ms, collect 119ms, tests 36ms, environment 0ms, prepare 31ms)
+

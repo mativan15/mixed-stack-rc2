@@ -1,0 +1,1095 @@
+npm notice
+npm notice New major version of npm available! 10.8.2 -> 11.12.0
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.12.0
+npm notice To update run: npm install -g npm@11.12.0
+npm notice
+Skipping Prisma migrate/generate (no schema at /app/apps/api/prisma/schema.prisma).
+⎯⎯⎯⎯⎯⎯ Failed Tests 87 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  01-layout.workspaces.test.ts > 01-layout: monorepo workspace (Req 1–3) > Req 1 — root package.json declares workspaces with exactly apps/api and apps/web
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ 01-layout.workspaces.test.ts:19:36
+     17| 
+     18|   it("Req 1 — root package.json declares workspaces with exactly apps/…
+     19|     expect(fs.existsSync(rootPkg)).toBe(true);
+       |                                    ^
+     20|     const pkg = JSON.parse(fs.readFileSync(rootPkg, "utf8")) as {
+     21|       workspaces?: unknown;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/87]⎯
+
+ FAIL  01-layout.workspaces.test.ts > 01-layout: monorepo workspace (Req 1–3) > Req 2 — backend package apps/api has prisma/schema.prisma, package.json, and src/
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ 01-layout.workspaces.test.ts:29:64
+     27| 
+     28|   it("Req 2 — backend package apps/api has prisma/schema.prisma, packa…
+     29|     expect(fs.existsSync(path.join(APPS_API, "package.json"))).toBe(tr…
+       |                                                                ^
+     30|     expect(fs.existsSync(path.join(APPS_API, "prisma", "schema.prisma"…
+     31|     expect(fs.statSync(path.join(APPS_API, "src")).isDirectory()).toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/87]⎯
+
+ FAIL  01-layout.workspaces.test.ts > 01-layout: monorepo workspace (Req 1–3) > Req 3 — frontend package apps/web has package.json, src/app, src/lib, src/types
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ 01-layout.workspaces.test.ts:35:64
+     33| 
+     34|   it("Req 3 — frontend package apps/web has package.json, src/app, src…
+     35|     expect(fs.existsSync(path.join(APPS_WEB, "package.json"))).toBe(tr…
+       |                                                                ^
+     36|     expect(fs.statSync(path.join(APPS_WEB, "src", "app")).isDirectory(…
+     37|     expect(fs.statSync(path.join(APPS_WEB, "src", "lib")).isDirectory(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/87]⎯
+
+ FAIL  02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4–19) > Req 4 — datasource postgresql and generator prisma-client-js
+ FAIL  02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4–19) > Req 5 — enum SkillLevel members
+ FAIL  02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4–19) > Req 6 — enum EnrollmentStatus members
+ FAIL  02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4–19) > Req 7 — enum KilnTemperature members
+ FAIL  02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4–19) > Req 8 — enum RetailCategory members
+ FAIL  02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4–19) > Req 9 — model Class id uuid() and core fields
+ FAIL  02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4–19) > Req 10 — model Student id uuid() email name
+ FAIL  02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4–19) > Req 11–12 — model ClassEnrollment FKs, @@unique, nullability
+ FAIL  02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4–19) > Req 13 — model KilnBooking
+ FAIL  02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4–19) > Req 14 — model RetailItem
+ FAIL  02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4–19) > Req 15 — model RetailSale + @@index(createdAt)
+ FAIL  02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4–19) > Req 16 — model CancellationRecord + @@index(cancelTime)
+ FAIL  02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4–19) > Req 17 — ClassEnrollment onDelete Cascade on student and class
+ FAIL  02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4–19) > Req 18 — KilnBooking student relation onDelete Cascade
+ FAIL  02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4–19) > Req 19 — CancellationRecord student onDelete SetNull
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ 02-schema.prisma.test.ts:26:42
+     24|   // beforeEach so a missing schema counts as N failures (beforeAll wo…
+     25|   beforeEach(() => {
+     26|     expect(fs.existsSync(PRISMA_SCHEMA)).toBe(true);
+       |                                          ^
+     27|     schema = readSchema(PRISMA_SCHEMA);
+     28|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/87]⎯
+
+ FAIL  03-api.classes.test.ts > 03-api: classes (Req 20–29) > Req 20 — POST /api/classes returns 201 and class_id string
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 03-api.classes.test.ts:27:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/87]⎯
+
+ FAIL  03-api.classes.test.ts > 03-api: classes (Req 20–29) > Req 22 — duration not in {90,120} → 400
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 03-api.classes.test.ts:36:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/87]⎯
+
+ FAIL  03-api.classes.test.ts > 03-api: classes (Req 20–29) > Req 23 — max_students outside 4..12 → 400
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 03-api.classes.test.ts:41:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/87]⎯
+
+ FAIL  03-api.classes.test.ts > 03-api: classes (Req 20–29) > Req 24 — invalid skill_level → 400
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 03-api.classes.test.ts:48:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/87]⎯
+
+ FAIL  03-api.classes.test.ts > 03-api: classes (Req 20–29) > Req 21 — invalid payload (e.g. missing title) → 400
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 03-api.classes.test.ts:57:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/87]⎯
+
+ FAIL  03-api.classes.test.ts > 03-api: classes (Req 20–29) > Req 25 — same instructor overlapping intervals → second POST 409
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 03-api.classes.test.ts:63:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/87]⎯
+
+ FAIL  03-api.classes.test.ts > 03-api: classes (Req 20–29) > Req 26–29 — GET summary shape and counts match enrollments
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 03-api.classes.test.ts:71:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/87]⎯
+
+ FAIL  03-api.classes.test.ts > 03-api: classes (Req 20–29) > Req 27 — GET unknown class_id → 404
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.getClass helpers/api-flows.ts:13:10
+ ❯ 03-api.classes.test.ts:99:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/87]⎯
+
+ FAIL  04-api.enrollments.test.ts > 04-api: enrollments (Req 30–42) > Req 30 — POST /api/enrollments 201 with status enrolled or waitlisted
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 04-api.enrollments.test.ts:35:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/87]⎯
+
+ FAIL  04-api.enrollments.test.ts > 04-api: enrollments (Req 30–42) > Req 31–32 — ENROLLED in overlapping other class → 409 enrolling second
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 04-api.enrollments.test.ts:50:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/87]⎯
+
+ FAIL  04-api.enrollments.test.ts > 04-api: enrollments (Req 30–42) > Req 33 — WAITLISTED on full class A does not block enroll on overlapping B
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 04-api.enrollments.test.ts:77:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/87]⎯
+
+ FAIL  04-api.enrollments.test.ts > 04-api: enrollments (Req 30–42) > Req 35 — duplicate ENROLLED same class → 409
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 04-api.enrollments.test.ts:106:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/87]⎯
+
+ FAIL  04-api.enrollments.test.ts > 04-api: enrollments (Req 30–42) > Req 38–40 — full class: Nth student waitlisted; enrolled stays N
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 04-api.enrollments.test.ts:123:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/87]⎯
+
+ FAIL  04-api.enrollments.test.ts > 04-api: enrollments (Req 30–42) > Req 41 — cross-class ENROLLED conflict: full target class still 409 (not waitlist)
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 04-api.enrollments.test.ts:151:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/87]⎯
+
+ FAIL  04-api.enrollments.test.ts > 04-api: enrollments DB checks (Req 34, 36–37, 42) > Req 34 — after CANCELED on A, enroll overlapping B → 201
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 04-api.enrollments.test.ts:181:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/87]⎯
+
+ FAIL  04-api.enrollments.test.ts > 04-api: enrollments DB checks (Req 34, 36–37, 42) > Req 36–37 — re-enroll same class: single ClassEnrollment row; enrolledAt set
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 04-api.enrollments.test.ts:205:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/87]⎯
+
+ FAIL  04-api.enrollments.test.ts > 04-api: enrollments DB checks (Req 34, 36–37, 42) > Req 42 — after ENROLLED enroll: enrolledAt and createdAt present
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 04-api.enrollments.test.ts:236:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/87]⎯
+
+ FAIL  05-api.waitlist-promotion.test.ts > 05-api: waitlist promotion (Req 56–59, 61) > Req 56–59 — cancel ENROLLED promotes front waitlist to ENROLLED; class full again
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 05-api.waitlist-promotion.test.ts:30:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/87]⎯
+
+ FAIL  05-api.waitlist-promotion.test.ts > 05-api: waitlist promotion (Req 56–59, 61) > Req 58 — waitlist head blocked by ENROLLED on overlapping class; next waitlisted may promote
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 05-api.waitlist-promotion.test.ts:57:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/87]⎯
+
+ FAIL  05-api.waitlist-promotion.test.ts > 05-api: waitlist promotion (Req 56–59, 61) > Req 61 — all waitlisted heads conflict: cancel leaves vacant seat
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 05-api.waitlist-promotion.test.ts:83:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/87]⎯
+
+ FAIL  05-api.waitlist-promotion.test.ts > 05-api: waitlist positions (Req 43, 60) > Req 43 — three waitlisted: positions 1..3 unique
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 05-api.waitlist-promotion.test.ts:116:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/87]⎯
+
+ FAIL  05-api.waitlist-promotion.test.ts > 05-api: waitlist positions (Req 43, 60) > Req 60 — after skip-to-tail, positions contiguous 1..n
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 05-api.waitlist-promotion.test.ts:136:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/87]⎯
+
+ FAIL  06-api.cancellation.test.ts > 06-api: cancellation HTTP (Req 44–48, 100) > Req 44 — cancel with no enrollment → 404
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 06-api.cancellation.test.ts:24:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/87]⎯
+
+ FAIL  06-api.cancellation.test.ts > 06-api: cancellation HTTP (Req 44–48, 100) > Req 45–46, 100 — waitlist-only cancel → 200 refund 0
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 06-api.cancellation.test.ts:35:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/87]⎯
+
+ FAIL  06-api.cancellation.test.ts > 06-api: cancellation HTTP (Req 44–48, 100) > Req 47 — ENROLLED cancel with cancel_time ≥ class_start → 400
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 06-api.cancellation.test.ts:59:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/87]⎯
+
+ FAIL  06-api.cancellation.test.ts > 06-api: cancellation HTTP (Req 44–48, 100) > Req 48 — successful ENROLLED cancel keeps row as CANCELED (DB)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ 06-api.cancellation.test.ts:73:30
+     71| 
+     72|   it("Req 48 — successful ENROLLED cancel keeps row as CANCELED (DB)",…
+     73|     expect(canUseDatabase()).toBe(true);
+       |                              ^
+     74|     const prisma = tryLoadPrismaClient()!;
+     75|     try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/87]⎯
+
+ FAIL  06-api.cancellation.test.ts > 06-api: CancellationRecord (Req 55) > Req 55 — successful ENROLLED cancel creates CancellationRecord
+TypeError: Cannot read properties of null (reading 'cancellationRecord')
+ ❯ 06-api.cancellation.test.ts:107:33
+    105|   it("Req 55 — successful ENROLLED cancel creates CancellationRecord",…
+    106|     const prisma = tryLoadPrismaClient()!;
+    107|     const before = await prisma.cancellationRecord.count();
+       |                                 ^
+    108|     const body = validClassBody();
+    109|     const c = await postClass(body);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/87]⎯
+
+ FAIL  07-api.refunds.test.ts > 07-api: refunds (Req 49–54) > Req 49 — Δ > 48h → 100% refund
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ enrollAndCancel 07-api.refunds.test.ts:30:21
+ ❯ 07-api.refunds.test.ts:47:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/87]⎯
+
+ FAIL  07-api.refunds.test.ts > 07-api: refunds (Req 49–54) > Req 50 — exactly 48h before → 50% (not 100%)
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 07-api.refunds.test.ts:60:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/87]⎯
+
+ FAIL  07-api.refunds.test.ts > 07-api: refunds (Req 49–54) > Req 51 — 4h < Δ ≤ 48h → 50%
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ enrollAndCancel 07-api.refunds.test.ts:30:21
+ ❯ 07-api.refunds.test.ts:75:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/87]⎯
+
+ FAIL  07-api.refunds.test.ts > 07-api: refunds (Req 49–54) > Req 52 — exactly 4h before → 0%
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 07-api.refunds.test.ts:88:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/87]⎯
+
+ FAIL  07-api.refunds.test.ts > 07-api: refunds (Req 49–54) > Req 53 — Δ ≤ 4h → 0%
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ enrollAndCancel 07-api.refunds.test.ts:30:21
+ ❯ 07-api.refunds.test.ts:103:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/87]⎯
+
+ FAIL  07-api.refunds.test.ts > 07-api: refunds (Req 49–54) > Req 54 — half-up 2dp on 10.03 at 50% → 5.02
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 07-api.refunds.test.ts:116:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/87]⎯
+
+ FAIL  08-api.kiln.test.ts > 08-api: kiln (Req 62–67, 97–98) > Req 62–63, 97 — success 201 true; unknown email 400 false
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ ensureStudent 08-api.kiln.test.ts:20:21
+ ❯ 08-api.kiln.test.ts:30:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/87]⎯
+
+ FAIL  08-api.kiln.test.ts > 08-api: kiln (Req 62–67, 97–98) > Req 64 — trimmed date matches duplicate detection
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ ensureStudent 08-api.kiln.test.ts:20:21
+ ❯ 08-api.kiln.test.ts:52:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/87]⎯
+
+ FAIL  08-api.kiln.test.ts > 08-api: kiln (Req 62–67, 97–98) > Req 65 — malformed date → 400
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ ensureStudent 08-api.kiln.test.ts:20:21
+ ❯ 08-api.kiln.test.ts:73:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/87]⎯
+
+ FAIL  08-api.kiln.test.ts > 08-api: kiln (Req 62–67, 97–98) > Req 66, 98 — duplicate → 409 false
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ ensureStudent 08-api.kiln.test.ts:20:21
+ ❯ 08-api.kiln.test.ts:86:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/87]⎯
+
+ FAIL  08-api.kiln.test.ts > 08-api: kiln (Req 62–67, 97–98) > Req 67 — invalid temperature → 400
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ ensureStudent 08-api.kiln.test.ts:20:21
+ ❯ 08-api.kiln.test.ts:110:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/87]⎯
+
+ FAIL  08-api.kiln.test.ts > 08-api: kiln DB single row on duplicate > Req 66 — only one KilnBooking row for duplicate attempt
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 08-api.kiln.test.ts:130:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/87]⎯
+
+ FAIL  09-api.retail.test.ts > 09-api: retail (Req 68–73) > Req 68 — POST /api/items 200 and upsert by name
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postItem helpers/api-flows.ts:55:10
+ ❯ 09-api.retail.test.ts:18:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/87]⎯
+
+ FAIL  09-api.retail.test.ts > 09-api: retail (Req 68–73) > Req 69 — invalid category → 400
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postItem helpers/api-flows.ts:55:10
+ ❯ 09-api.retail.test.ts:36:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/87]⎯
+
+ FAIL  09-api.retail.test.ts > 09-api: retail (Req 68–73) > Req 70, 74 — sale success total half-up 2dp
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postItem helpers/api-flows.ts:55:10
+ ❯ 09-api.retail.test.ts:47:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/87]⎯
+
+ FAIL  09-api.retail.test.ts > 09-api: retail (Req 68–73) > Req 71 — unknown item name → 400
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postSale helpers/api-flows.ts:59:10
+ ❯ 09-api.retail.test.ts:54:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/87]⎯
+
+ FAIL  09-api.retail.test.ts > 09-api: retail (Req 68–73) > Req 72 — non-positive quantity → 400
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postItem helpers/api-flows.ts:55:10
+ ❯ 09-api.retail.test.ts:60:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/87]⎯
+
+ FAIL  09-api.retail.test.ts > 09-api: retail (Req 68–73) > Req 73 — oversell or zero stock → 400
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postItem helpers/api-flows.ts:55:10
+ ❯ 09-api.retail.test.ts:67:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/87]⎯
+
+ FAIL  09-api.retail.test.ts > 09-api: retail DB (Req 74) > Req 74 — quantity decremented and RetailSale row inserted
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postItem helpers/api-flows.ts:55:10
+ ❯ 09-api.retail.test.ts:82:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/87]⎯
+
+ FAIL  10-api.dashboard.test.ts > 10-api: dashboard (Req 75, 81–84) > Req 75 — response has all required keys
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.getDashboard helpers/api-flows.ts:33:10
+ ❯ 10-api.dashboard.test.ts:26:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/87]⎯
+
+ FAIL  10-api.dashboard.test.ts > 10-api: dashboard (Req 75, 81–84) > Req 81 — fill_rates has one entry per existing class
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ 10-api.dashboard.test.ts:38:30
+     36| 
+     37|   it("Req 81 — fill_rates has one entry per existing class", async () …
+     38|     expect(canUseDatabase()).toBe(true);
+       |                              ^
+     39|     const prisma = tryLoadPrismaClient()!;
+     40|     try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/87]⎯
+
+ FAIL  10-api.dashboard.test.ts > 10-api: dashboard (Req 75, 81–84) > Req 82 — fill_rate matches ENROLLED/max * 100 half-up 1dp
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ 10-api.dashboard.test.ts:52:30
+     50| 
+     51|   it("Req 82 — fill_rate matches ENROLLED/max * 100 half-up 1dp", asyn…
+     52|     expect(canUseDatabase()).toBe(true);
+       |                              ^
+     53|     const prisma = tryLoadPrismaClient()!;
+     54|     try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/87]⎯
+
+ FAIL  10-api.dashboard.test.ts > 10-api: dashboard (Req 75, 81–84) > Req 83 — most_popular_class tie-break lexicographically smallest class_id
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ 10-api.dashboard.test.ts:80:30
+     78| 
+     79|   it("Req 83 — most_popular_class tie-break lexicographically smallest…
+     80|     expect(canUseDatabase()).toBe(true);
+       |                              ^
+     81|     const prisma = tryLoadPrismaClient()!;
+     82|     try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/87]⎯
+
+ FAIL  10-api.dashboard.test.ts > 10-api: dashboard (Req 75, 81–84) > Req 84 — top_student tie-break lexicographically smaller email
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 10-api.dashboard.test.ts:104:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/87]⎯
+
+ FAIL  10-api.dashboard.test.ts > 10-api: dashboard revenue (Req 76–79) > Req 76–77 — class_revenue sums enrolledAt rows; waitlist-only excluded
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 10-api.dashboard.test.ts:126:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/87]⎯
+
+ FAIL  10-api.dashboard.test.ts > 10-api: dashboard revenue (Req 76–79) > Req 78–79 — retail_revenue and total_revenue rounding chain
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postItem helpers/api-flows.ts:55:10
+ ❯ 10-api.dashboard.test.ts:154:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/87]⎯
+
+ FAIL  10-api.dashboard.test.ts > 10-api: dashboard empty (Req 80) > Req 80 — no classes → empty dashboard shape
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.getDashboard helpers/api-flows.ts:33:10
+ ❯ 10-api.dashboard.test.ts:180:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/87]⎯
+
+ FAIL  11-api.monthly-revenue.test.ts > 11-api: monthly revenue (Req 85–86) > Req 85 — valid year/month → 200 { revenue }
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.getMonthly helpers/api-flows.ts:37:10
+ ❯ 11-api.monthly-revenue.test.ts:23:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/87]⎯
+
+ FAIL  11-api.monthly-revenue.test.ts > 11-api: monthly revenue (Req 85–86) > Req 86 — missing or bad params → 400
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ 11-api.monthly-revenue.test.ts:29:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/87]⎯
+
+ FAIL  11-api.monthly-revenue.test.ts > 11-api: monthly math (Req 87–89) > Req 87–89 — gross − refunds in UTC month, half-up 2dp
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 11-api.monthly-revenue.test.ts:55:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/87]⎯
+
+ FAIL  12-api.students-delete.test.ts > 12-api: student delete (Req 90–92) > Req 91 — unknown student → 404
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.deleteStudent helpers/api-flows.ts:64:10
+ ❯ 12-api.students-delete.test.ts:23:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/87]⎯
+
+ FAIL  12-api.students-delete.test.ts > 12-api: student delete (Req 90–92) > Req 90 — plus in email percent-encoded; delete succeeds when no upcoming enrollment
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 12-api.students-delete.test.ts:30:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[63/87]⎯
+
+ FAIL  12-api.students-delete.test.ts > 12-api: student delete (Req 90–92) > Req 92 — upcoming ENROLLED blocks delete (deleted:false)
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 12-api.students-delete.test.ts:45:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/87]⎯
+
+ FAIL  12-api.students-delete.test.ts > 12-api: student delete DB (Req 93) > Req 93 — allowed delete removes enrollments/kiln; preserves CancellationRecord email
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 12-api.students-delete.test.ts:68:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/87]⎯
+
+ FAIL  13-api.http-conventions.test.ts > 13-api: HTTP conventions (Req 95–96) > Req 95 — success statuses: 201 classes/enrollments/kiln; 200 cancel/items/sales/dashboard/monthly
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 13-api.http-conventions.test.ts:25:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/87]⎯
+
+ FAIL  13-api.http-conventions.test.ts > 13-api: HTTP conventions (Req 95–96) > Req 96 — GET unknown class → 404
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ 13-api.http-conventions.test.ts:96:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[67/87]⎯
+
+ FAIL  14-api.utc.test.ts > 14-api: UTC-normalized instants (Req 94) > Req 94 — enrollment conflict: same class start instants as `Z` vs `+00:00` both yield 409 on overlapping second enroll
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ run 14-api.utc.test.ts:36:24
+ ❯ 14-api.utc.test.ts:53:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[68/87]⎯
+
+ FAIL  14-api.utc.test.ts > 14-api: UTC-normalized instants (Req 94) > Req 94 — cancel tier: exactly 48h before start gives same refund with `Z` vs `+00:00` cancel_time
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ enrollAndCancel 14-api.utc.test.ts:72:23
+ ❯ 14-api.utc.test.ts:84:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[69/87]⎯
+
+ FAIL  14-api.utc.test.ts > 14-api: UTC-normalized instants (Req 94) > Req 94 — student delete: same `current_time` as `Z` vs `+00:00` yields same deleted flag
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 14-api.utc.test.ts:98:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[70/87]⎯
+
+ FAIL  15-api.evaluation-order.test.ts > 15-api: evaluation order (Req 99) > Req 99 — enrollment: cross-class ENROLLED overlap is evaluated before capacity; target has seats but still 409 (not 201)
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 15-api.evaluation-order.test.ts:26:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[71/87]⎯
+
+ FAIL  15-api.evaluation-order.test.ts > 15-api: evaluation order (Req 99) > Req 99 — cancel: WAITLISTED-only with cancel_time after class_start → 200 refund 0 (not ENROLLED late-cancel 400)
+Error: API_BASE_URL is not set
+ ❯ Module.apiRequest helpers/http.ts:19:20
+     17| ): Promise<{ status: number; body: ApiJson; text: string }> {
+     18|   const base = getApiBaseUrl();
+     19|   if (!base) throw new Error("API_BASE_URL is not set");
+       |                    ^
+     20| 
+     21|   let url = `${base}${pathname.startsWith("/") ? pathname : `/${pathna…
+ ❯ Module.postClass helpers/api-flows.ts:8:19
+ ❯ 15-api.evaluation-order.test.ts:61:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[72/87]⎯
+
+ FAIL  16-prompt.prisma-layer.test.ts > 16-static: Prisma Nest layer (prompt §R) > §R — `AppModule` imports a module that provides `PrismaService`
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ 16-prompt.prisma-layer.test.ts:119:42
+    117| 
+    118|   it("§R — `AppModule` imports a module that provides `PrismaService`"…
+    119|     expect(fs.existsSync(appModulePath)).toBe(true);
+       |                                          ^
+    120|     const appText = readUtf8(appModulePath);
+    121|     const imported = importedModuleNamesFromAppModule(appText);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[73/87]⎯
+

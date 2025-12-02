@@ -1,0 +1,352 @@
+{
+  "tests": [
+    {
+      "name": "01-layout.workspaces.test.ts > 01-layout: monorepo workspace (Req 1\u20133) > Req 1 \u2014 root package.json declares workspaces with exactly apps/api and apps/web",
+      "status": "PASSED"
+    },
+    {
+      "name": "01-layout.workspaces.test.ts > 01-layout: monorepo workspace (Req 1\u20133) > Req 2 \u2014 backend package apps/api has prisma/schema.prisma, package.json, and src/",
+      "status": "PASSED"
+    },
+    {
+      "name": "01-layout.workspaces.test.ts > 01-layout: monorepo workspace (Req 1\u20133) > Req 3 \u2014 frontend package apps/web has package.json, src/app, src/lib, src/types",
+      "status": "PASSED"
+    },
+    {
+      "name": "02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4\u201319) > Req 10 \u2014 model Student id uuid() email name",
+      "status": "PASSED"
+    },
+    {
+      "name": "02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4\u201319) > Req 11\u201312 \u2014 model ClassEnrollment FKs, @@unique, nullability",
+      "status": "PASSED"
+    },
+    {
+      "name": "02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4\u201319) > Req 13 \u2014 model KilnBooking",
+      "status": "PASSED"
+    },
+    {
+      "name": "02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4\u201319) > Req 14 \u2014 model RetailItem",
+      "status": "PASSED"
+    },
+    {
+      "name": "02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4\u201319) > Req 15 \u2014 model RetailSale + @@index(createdAt)",
+      "status": "PASSED"
+    },
+    {
+      "name": "02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4\u201319) > Req 16 \u2014 model CancellationRecord + @@index(cancelTime)",
+      "status": "PASSED"
+    },
+    {
+      "name": "02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4\u201319) > Req 17 \u2014 ClassEnrollment onDelete Cascade on student and class",
+      "status": "PASSED"
+    },
+    {
+      "name": "02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4\u201319) > Req 18 \u2014 KilnBooking student relation onDelete Cascade",
+      "status": "PASSED"
+    },
+    {
+      "name": "02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4\u201319) > Req 19 \u2014 CancellationRecord student onDelete SetNull",
+      "status": "PASSED"
+    },
+    {
+      "name": "02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4\u201319) > Req 4 \u2014 datasource postgresql and generator prisma-client-js",
+      "status": "PASSED"
+    },
+    {
+      "name": "02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4\u201319) > Req 5 \u2014 enum SkillLevel members",
+      "status": "PASSED"
+    },
+    {
+      "name": "02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4\u201319) > Req 6 \u2014 enum EnrollmentStatus members",
+      "status": "PASSED"
+    },
+    {
+      "name": "02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4\u201319) > Req 7 \u2014 enum KilnTemperature members",
+      "status": "PASSED"
+    },
+    {
+      "name": "02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4\u201319) > Req 8 \u2014 enum RetailCategory members",
+      "status": "PASSED"
+    },
+    {
+      "name": "02-schema.prisma.test.ts > 02-schema: prisma/schema.prisma (Req 4\u201319) > Req 9 \u2014 model Class id uuid() and core fields",
+      "status": "PASSED"
+    },
+    {
+      "name": "03-api.classes.test.ts > 03-api: classes (Req 20\u201329) > Req 20 \u2014 POST /api/classes returns 201 and class_id string",
+      "status": "PASSED"
+    },
+    {
+      "name": "03-api.classes.test.ts > 03-api: classes (Req 20\u201329) > Req 21 \u2014 invalid payload (e.g. missing title) \u2192 400",
+      "status": "PASSED"
+    },
+    {
+      "name": "03-api.classes.test.ts > 03-api: classes (Req 20\u201329) > Req 22 \u2014 duration not in {90,120} \u2192 400",
+      "status": "PASSED"
+    },
+    {
+      "name": "03-api.classes.test.ts > 03-api: classes (Req 20\u201329) > Req 23 \u2014 max_students outside 4..12 \u2192 400",
+      "status": "PASSED"
+    },
+    {
+      "name": "03-api.classes.test.ts > 03-api: classes (Req 20\u201329) > Req 24 \u2014 invalid skill_level \u2192 400",
+      "status": "PASSED"
+    },
+    {
+      "name": "03-api.classes.test.ts > 03-api: classes (Req 20\u201329) > Req 25 \u2014 same instructor overlapping intervals \u2192 second POST 409",
+      "status": "PASSED"
+    },
+    {
+      "name": "03-api.classes.test.ts > 03-api: classes (Req 20\u201329) > Req 26\u201329 \u2014 GET summary shape and counts match enrollments",
+      "status": "PASSED"
+    },
+    {
+      "name": "03-api.classes.test.ts > 03-api: classes (Req 20\u201329) > Req 27 \u2014 GET unknown class_id \u2192 404",
+      "status": "PASSED"
+    },
+    {
+      "name": "04-api.enrollments.test.ts > 04-api: enrollments (Req 30\u201342) > Req 30 \u2014 POST /api/enrollments 201 with status enrolled or waitlisted",
+      "status": "PASSED"
+    },
+    {
+      "name": "04-api.enrollments.test.ts > 04-api: enrollments (Req 30\u201342) > Req 31\u201332 \u2014 ENROLLED in overlapping other class \u2192 409 enrolling second",
+      "status": "PASSED"
+    },
+    {
+      "name": "04-api.enrollments.test.ts > 04-api: enrollments (Req 30\u201342) > Req 33 \u2014 WAITLISTED on full class A does not block enroll on overlapping B",
+      "status": "PASSED"
+    },
+    {
+      "name": "04-api.enrollments.test.ts > 04-api: enrollments (Req 30\u201342) > Req 35 \u2014 duplicate ENROLLED same class \u2192 409",
+      "status": "PASSED"
+    },
+    {
+      "name": "04-api.enrollments.test.ts > 04-api: enrollments (Req 30\u201342) > Req 38\u201340 \u2014 full class: Nth student waitlisted; enrolled stays N",
+      "status": "PASSED"
+    },
+    {
+      "name": "04-api.enrollments.test.ts > 04-api: enrollments (Req 30\u201342) > Req 41 \u2014 cross-class ENROLLED conflict: full target class still 409 (not waitlist)",
+      "status": "PASSED"
+    },
+    {
+      "name": "04-api.enrollments.test.ts > 04-api: enrollments DB checks (Req 34, 36\u201337, 42) > Req 34 \u2014 after CANCELED on A, enroll overlapping B \u2192 201",
+      "status": "PASSED"
+    },
+    {
+      "name": "04-api.enrollments.test.ts > 04-api: enrollments DB checks (Req 34, 36\u201337, 42) > Req 36\u201337 \u2014 re-enroll same class: single ClassEnrollment row; enrolledAt set",
+      "status": "PASSED"
+    },
+    {
+      "name": "04-api.enrollments.test.ts > 04-api: enrollments DB checks (Req 34, 36\u201337, 42) > Req 42 \u2014 after ENROLLED enroll: enrolledAt and createdAt present",
+      "status": "PASSED"
+    },
+    {
+      "name": "05-api.waitlist-promotion.test.ts > 05-api: waitlist positions (Req 43, 60) > Req 43 \u2014 three waitlisted: positions 1..3 unique",
+      "status": "PASSED"
+    },
+    {
+      "name": "05-api.waitlist-promotion.test.ts > 05-api: waitlist positions (Req 43, 60) > Req 60 \u2014 after skip-to-tail, positions contiguous 1..n",
+      "status": "PASSED"
+    },
+    {
+      "name": "05-api.waitlist-promotion.test.ts > 05-api: waitlist promotion (Req 56\u201359, 61) > Req 56\u201359 \u2014 cancel ENROLLED promotes front waitlist to ENROLLED; class full again",
+      "status": "PASSED"
+    },
+    {
+      "name": "05-api.waitlist-promotion.test.ts > 05-api: waitlist promotion (Req 56\u201359, 61) > Req 58 \u2014 waitlist head blocked by ENROLLED on overlapping class; next waitlisted may promote",
+      "status": "PASSED"
+    },
+    {
+      "name": "05-api.waitlist-promotion.test.ts > 05-api: waitlist promotion (Req 56\u201359, 61) > Req 61 \u2014 all waitlisted heads conflict: cancel leaves vacant seat",
+      "status": "PASSED"
+    },
+    {
+      "name": "06-api.cancellation.test.ts > 06-api: CancellationRecord (Req 55) > Req 55 \u2014 successful ENROLLED cancel creates CancellationRecord",
+      "status": "PASSED"
+    },
+    {
+      "name": "06-api.cancellation.test.ts > 06-api: cancellation HTTP (Req 44\u201348, 100) > Req 44 \u2014 cancel with no enrollment \u2192 404",
+      "status": "PASSED"
+    },
+    {
+      "name": "06-api.cancellation.test.ts > 06-api: cancellation HTTP (Req 44\u201348, 100) > Req 45\u201346, 100 \u2014 waitlist-only cancel \u2192 200 refund 0",
+      "status": "PASSED"
+    },
+    {
+      "name": "06-api.cancellation.test.ts > 06-api: cancellation HTTP (Req 44\u201348, 100) > Req 47 \u2014 ENROLLED cancel with cancel_time \u2265 class_start \u2192 400",
+      "status": "PASSED"
+    },
+    {
+      "name": "06-api.cancellation.test.ts > 06-api: cancellation HTTP (Req 44\u201348, 100) > Req 48 \u2014 successful ENROLLED cancel keeps row as CANCELED (DB)",
+      "status": "PASSED"
+    },
+    {
+      "name": "07-api.refunds.test.ts > 07-api: refunds (Req 49\u201354) > Req 49 \u2014 \u0394 > 48h \u2192 100% refund",
+      "status": "PASSED"
+    },
+    {
+      "name": "07-api.refunds.test.ts > 07-api: refunds (Req 49\u201354) > Req 50 \u2014 exactly 48h before \u2192 50% (not 100%)",
+      "status": "PASSED"
+    },
+    {
+      "name": "07-api.refunds.test.ts > 07-api: refunds (Req 49\u201354) > Req 51 \u2014 4h < \u0394 \u2264 48h \u2192 50%",
+      "status": "PASSED"
+    },
+    {
+      "name": "07-api.refunds.test.ts > 07-api: refunds (Req 49\u201354) > Req 52 \u2014 exactly 4h before \u2192 0%",
+      "status": "PASSED"
+    },
+    {
+      "name": "07-api.refunds.test.ts > 07-api: refunds (Req 49\u201354) > Req 53 \u2014 \u0394 \u2264 4h \u2192 0%",
+      "status": "PASSED"
+    },
+    {
+      "name": "07-api.refunds.test.ts > 07-api: refunds (Req 49\u201354) > Req 54 \u2014 half-up 2dp on 10.03 at 50% \u2192 5.02",
+      "status": "PASSED"
+    },
+    {
+      "name": "08-api.kiln.test.ts > 08-api: kiln (Req 62\u201367, 97\u201398) > Req 62\u201363, 97 \u2014 success 201 true; unknown email 400 false",
+      "status": "PASSED"
+    },
+    {
+      "name": "08-api.kiln.test.ts > 08-api: kiln (Req 62\u201367, 97\u201398) > Req 64 \u2014 trimmed date matches duplicate detection",
+      "status": "PASSED"
+    },
+    {
+      "name": "08-api.kiln.test.ts > 08-api: kiln (Req 62\u201367, 97\u201398) > Req 65 \u2014 malformed date \u2192 400",
+      "status": "PASSED"
+    },
+    {
+      "name": "08-api.kiln.test.ts > 08-api: kiln (Req 62\u201367, 97\u201398) > Req 66, 98 \u2014 duplicate \u2192 409 false",
+      "status": "PASSED"
+    },
+    {
+      "name": "08-api.kiln.test.ts > 08-api: kiln (Req 62\u201367, 97\u201398) > Req 67 \u2014 invalid temperature \u2192 400",
+      "status": "PASSED"
+    },
+    {
+      "name": "08-api.kiln.test.ts > 08-api: kiln DB single row on duplicate > Req 66 \u2014 only one KilnBooking row for duplicate attempt",
+      "status": "PASSED"
+    },
+    {
+      "name": "09-api.retail.test.ts > 09-api: retail (Req 68\u201373) > Req 68 \u2014 POST /api/items 200 and upsert by name",
+      "status": "PASSED"
+    },
+    {
+      "name": "09-api.retail.test.ts > 09-api: retail (Req 68\u201373) > Req 69 \u2014 invalid category \u2192 400",
+      "status": "PASSED"
+    },
+    {
+      "name": "09-api.retail.test.ts > 09-api: retail (Req 68\u201373) > Req 70, 74 \u2014 sale success total half-up 2dp",
+      "status": "PASSED"
+    },
+    {
+      "name": "09-api.retail.test.ts > 09-api: retail (Req 68\u201373) > Req 71 \u2014 unknown item name \u2192 400",
+      "status": "PASSED"
+    },
+    {
+      "name": "09-api.retail.test.ts > 09-api: retail (Req 68\u201373) > Req 72 \u2014 non-positive quantity \u2192 400",
+      "status": "PASSED"
+    },
+    {
+      "name": "09-api.retail.test.ts > 09-api: retail (Req 68\u201373) > Req 73 \u2014 oversell or zero stock \u2192 400",
+      "status": "PASSED"
+    },
+    {
+      "name": "09-api.retail.test.ts > 09-api: retail DB (Req 74) > Req 74 \u2014 quantity decremented and RetailSale row inserted",
+      "status": "PASSED"
+    },
+    {
+      "name": "10-api.dashboard.test.ts > 10-api: dashboard (Req 75, 81\u201384) > Req 75 \u2014 response has all required keys",
+      "status": "PASSED"
+    },
+    {
+      "name": "10-api.dashboard.test.ts > 10-api: dashboard (Req 75, 81\u201384) > Req 81 \u2014 fill_rates has one entry per existing class",
+      "status": "PASSED"
+    },
+    {
+      "name": "10-api.dashboard.test.ts > 10-api: dashboard (Req 75, 81\u201384) > Req 82 \u2014 fill_rate matches ENROLLED/max * 100 half-up 1dp",
+      "status": "PASSED"
+    },
+    {
+      "name": "10-api.dashboard.test.ts > 10-api: dashboard (Req 75, 81\u201384) > Req 83 \u2014 most_popular_class tie-break lexicographically smallest class_id",
+      "status": "PASSED"
+    },
+    {
+      "name": "10-api.dashboard.test.ts > 10-api: dashboard (Req 75, 81\u201384) > Req 84 \u2014 top_student tie-break lexicographically smaller email",
+      "status": "PASSED"
+    },
+    {
+      "name": "10-api.dashboard.test.ts > 10-api: dashboard empty (Req 80) > Req 80 \u2014 no classes \u2192 empty dashboard shape",
+      "status": "PASSED"
+    },
+    {
+      "name": "10-api.dashboard.test.ts > 10-api: dashboard revenue (Req 76\u201379) > Req 76\u201377 \u2014 class_revenue sums enrolledAt rows; waitlist-only excluded",
+      "status": "PASSED"
+    },
+    {
+      "name": "10-api.dashboard.test.ts > 10-api: dashboard revenue (Req 76\u201379) > Req 78\u201379 \u2014 retail_revenue and total_revenue rounding chain",
+      "status": "PASSED"
+    },
+    {
+      "name": "11-api.monthly-revenue.test.ts > 11-api: monthly math (Req 87\u201389) > Req 87\u201389 \u2014 gross \u2212 refunds in UTC month, half-up 2dp",
+      "status": "PASSED"
+    },
+    {
+      "name": "11-api.monthly-revenue.test.ts > 11-api: monthly revenue (Req 85\u201386) > Req 85 \u2014 valid year/month \u2192 200 { revenue }",
+      "status": "PASSED"
+    },
+    {
+      "name": "11-api.monthly-revenue.test.ts > 11-api: monthly revenue (Req 85\u201386) > Req 86 \u2014 missing or bad params \u2192 400",
+      "status": "PASSED"
+    },
+    {
+      "name": "12-api.students-delete.test.ts > 12-api: student delete (Req 90\u201392) > Req 90 \u2014 plus in email percent-encoded; delete succeeds when no upcoming enrollment",
+      "status": "PASSED"
+    },
+    {
+      "name": "12-api.students-delete.test.ts > 12-api: student delete (Req 90\u201392) > Req 91 \u2014 unknown student \u2192 404",
+      "status": "PASSED"
+    },
+    {
+      "name": "12-api.students-delete.test.ts > 12-api: student delete (Req 90\u201392) > Req 92 \u2014 upcoming ENROLLED blocks delete (deleted:false)",
+      "status": "PASSED"
+    },
+    {
+      "name": "12-api.students-delete.test.ts > 12-api: student delete DB (Req 93) > Req 93 \u2014 allowed delete removes enrollments/kiln; preserves CancellationRecord email",
+      "status": "PASSED"
+    },
+    {
+      "name": "13-api.http-conventions.test.ts > 13-api: HTTP conventions (Req 95\u201396) > Req 95 \u2014 success statuses: 201 classes/enrollments/kiln; 200 cancel/items/sales/dashboard/monthly",
+      "status": "PASSED"
+    },
+    {
+      "name": "13-api.http-conventions.test.ts > 13-api: HTTP conventions (Req 95\u201396) > Req 96 \u2014 GET unknown class \u2192 404",
+      "status": "PASSED"
+    },
+    {
+      "name": "14-api.utc.test.ts > 14-api: UTC-normalized instants (Req 94) > Req 94 \u2014 cancel tier: exactly 48h before start gives same refund with `Z` vs `+00:00` cancel_time",
+      "status": "PASSED"
+    },
+    {
+      "name": "14-api.utc.test.ts > 14-api: UTC-normalized instants (Req 94) > Req 94 \u2014 enrollment conflict: same class start instants as `Z` vs `+00:00` both yield 409 on overlapping second enroll",
+      "status": "PASSED"
+    },
+    {
+      "name": "14-api.utc.test.ts > 14-api: UTC-normalized instants (Req 94) > Req 94 \u2014 student delete: same `current_time` as `Z` vs `+00:00` yields same deleted flag",
+      "status": "PASSED"
+    },
+    {
+      "name": "15-api.evaluation-order.test.ts > 15-api: evaluation order (Req 99) > Req 99 \u2014 cancel: WAITLISTED-only with cancel_time after class_start \u2192 200 refund 0 (not ENROLLED late-cancel 400)",
+      "status": "PASSED"
+    },
+    {
+      "name": "15-api.evaluation-order.test.ts > 15-api: evaluation order (Req 99) > Req 99 \u2014 enrollment: cross-class ENROLLED overlap is evaluated before capacity; target has seats but still 409 (not 201)",
+      "status": "PASSED"
+    },
+    {
+      "name": "16-prompt.prisma-layer.test.ts > 16-static: Prisma Nest layer (prompt \u00a7R) > \u00a7R \u2014 `AppModule` imports a module that provides `PrismaService`",
+      "status": "PASSED"
+    }
+  ]
+}
